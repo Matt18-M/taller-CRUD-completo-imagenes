@@ -51,32 +51,32 @@ function Perfil() {
         }
     };
 
-    return (
-        <div className="contenedor">
-            <div className="card perfil-card">
-                <h1>PERFIL DE USUARIO</h1>
+return (
+    <div className="contenedor">
+        <div className="card perfil-card">
+            <h1>PERFIL DE USUARIO</h1>
 
-                {err && <p className="error">{err}</p>}
+            {err && <p className="error">{err}</p>}
 
-                {datosPerfil && (
-                    <div className="perfil-info">
-                        <p>{datosPerfil.Mensaje}</p>
-                        <p><strong>Usuario:</strong> {datosPerfil.Usuario}</p>
-                        <p><strong>Rol:</strong> {datosPerfil.rol_detectado}</p>
-                        <p><strong>Estado:</strong> {datosPerfil.status}</p>
-                    </div>
-                )}
+            {datosPerfil && (
+                <div className="perfil-info">
+                    <p>Perfil obtenido correctamente</p>
+                    <p><strong>Usuario:</strong> {datosPerfil.username}</p>
+                    <p><strong>Rol:</strong> {datosPerfil.rol}</p>
+                    <p><strong>Estado:</strong> Autenticado</p>
+                </div>
+            )}
 
-                <button onClick={() => navigate('/productos')}>
-                    Gestionar Productos
-                </button>
+            <button onClick={() => navigate('/productos')}>
+                Gestionar Productos
+            </button>
 
-                <button className="btn-secundario" onClick={manejarLogOut}>
-                    Cerrar sesión
-                </button>
-            </div>
+            <button className="btn-secundario" onClick={manejarLogOut}>
+                Cerrar sesión
+            </button>
         </div>
-    );
+    </div>
+);
 }
 
 export default Perfil;

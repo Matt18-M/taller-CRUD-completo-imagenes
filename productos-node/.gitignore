@@ -1,0 +1,13 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno
+.env
+
+# Cliente generado por Prisma
+/generated/prisma/
+
+# Carpetas de herramientas de IA
+.claude/
+.agents/
+.windsurf/

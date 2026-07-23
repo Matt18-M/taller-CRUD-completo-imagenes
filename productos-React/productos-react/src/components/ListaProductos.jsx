@@ -148,18 +148,34 @@ function ListaProductos({ productos, cargarProductos }) {
                                         onChange={(e) => setArchivoEditado(e.target.files[0])}
                                     />
 
-                                    <button onClick={() => guardarEdicion(p.id)}>Guardar</button>
-                                    <button className="btn-secundario" onClick={() => setEditandoId(null)}>Cancelar</button>
+                                    <button onClick={() => guardarEdicion(p.id)}>
+                                        Guardar
+                                    </button>
+
+                                    <button
+                                        className="btn-secundario"
+                                        onClick={() => setEditandoId(null)}
+                                    >
+                                        Cancelar
+                                    </button>
                                 </div>
                             ) : (
                                 <div>
                                     <h3>{p.nombre}</h3>
                                     <p><strong>Categoría:</strong> {p.categoria}</p>
-                                    <p><strong>Tipo:</strong> {p.mimeType}</p>
+                                    <p><strong>Tipo:</strong> {p.mime_type}</p>
 
                                     <div className="acciones">
-                                        <button onClick={() => activarEdicion(p)}>Editar</button>
-                                        <button className="btn-eliminar" onClick={() => eliminarProducto(p.id)}>Eliminar</button>
+                                        <button onClick={() => activarEdicion(p)}>
+                                            Editar
+                                        </button>
+
+                                        <button
+                                            className="btn-eliminar"
+                                            onClick={() => eliminarProducto(p.id)}
+                                        >
+                                            Eliminar
+                                        </button>
                                     </div>
                                 </div>
                             )}
