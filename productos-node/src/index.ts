@@ -2,9 +2,10 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 
-import authRouter from "./routers/auth.js";
-
 dotenv.config();
+
+import authRouter from "./routers/auth.js";
+import { swaggerDocs } from "./swagger.js";
 
 const app = express();
 const PORT = 3001;
@@ -19,6 +20,8 @@ app.use("/auth", (req, res, next) => {
 });
 
 app.use("/auth", authRouter);
+
+swaggerDocs(app, PORT);
 
 app.listen(PORT, () => {
     console.log(`Servidor levantado en el Puerto: ${PORT}`);
